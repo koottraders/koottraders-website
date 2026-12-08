@@ -38,9 +38,11 @@ try {
   for (const viewport of cases) {
     for (const route of ["/", "/dashboard/"]) {
       const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+      page.setDefaultTimeout(6000);
+      page.setDefaultNavigationTimeout(15000);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
-      await page.goto(`http://127.0.0.1:4173${prefix}${route}`, { waitUntil: "networkidle" });
+      await page.goto(`http://127.0.0.1:4173${prefix}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
       const label = `${viewport.name} ${route === "/" ? "homepage" : "dashboard"}`;
       const headers = await page.locator("header.site-header").count();
       record(`${label}: exactly one shared header`, headers === 1, `count=${headers}`);
@@ -67,7 +69,7 @@ try {
         await page.getByRole("button", { name: /Modules/ }).click();
         record(`${label}: homepage Modules menu opens`, await page.locator(".module-menu-panel").evaluate(el => el.classList.contains("menu-open")));
       }
-      await page.screenshot({ path: `visual-artifacts/${viewport.name}-${route === "/" ? "home" : "dashboard"}.png`, fullPage: true });
+      await page.screenshot({ path: `visual-artifacts/${viewport.name}-${route === "/" ? "home" : "dashboard"}.png`, fullPage: false });
       await page.close();
     }
   }
