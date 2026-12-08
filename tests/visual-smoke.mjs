@@ -59,7 +59,7 @@ try {
           record(`${label}: grouped desktop sidebar visible`, visible);
         }
       }
-      if (viewport.mobile) {
+      if (viewport.width <= 1100) {
         await page.getByRole("button", { name: "Open menu" }).click();
         const menu = page.locator("#site-mobile-nav");
         record(`${label}: shared mobile menu opens`, await menu.evaluate(el => el.classList.contains("menu-open")));
