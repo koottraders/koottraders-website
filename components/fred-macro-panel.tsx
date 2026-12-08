@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { parseMacroPayload, unavailableMacroState, WORKER_MACRO_ENDPOINT } from "../lib/fred-macro-contract";
+import { parseMacroHttpResponse, unavailableMacroState, WORKER_MACRO_ENDPOINT } from "../lib/fred-macro-contract.mjs";
 
 type MacroState = ReturnType<typeof unavailableMacroState>;
 
@@ -34,11 +34,7 @@ export default function FredMacroPanel() {
         cache: "no-store",
         signal
       });
-      if (!response.ok) throw new Error(`Worker returned HTTP ${response.status}.`);
-      const contentType = response.headers.get("content-type") ?? "";
-      if (!contentType.toLowerCase().includes("application/json")) throw new Error("Worker response was not JSON.");
-      const payload: unknown = await response.json();
-      const parsed = parseMacroPayload(payload);
+      const parsed = await parseMacroHttpResponse(response);
       setState(parsed);
     } catch (error) {
       if (signal?.aborted) return;
