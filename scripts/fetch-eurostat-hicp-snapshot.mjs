@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
-export const SOURCE_URL = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?geo=EA20&coicop=CP00&unit=I15&lang=en";
+export const SOURCE_URL = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?geo=EA20&coicop=CP00&unit=INX_A_AVG&lang=en";
 export const OUTPUT_PATH = resolve("public/data/eurostat-hicp-ea20.json");
-export const SERIES = { geo: "EA20", coicop: "CP00", unit: "I15" };
+export const SERIES = { geo: "EA20", coicop: "CP00", unit: "INX_A_AVG" };
 
 function categoryEntries(category) {
   const index = category?.index;
@@ -77,7 +77,7 @@ export function parseEurostatJsonStat(payload, generatedAt = new Date().toISOStr
     dataset: "prc_hicp_aind — HICP annual average indices",
     geography: "EA20 — Euro area (20 countries)",
     coicop: "CP00 — All-items HICP",
-    unit: "I15 — Index, 2015=100",
+    unit: "INX_A_AVG — Annual average index",
     observationDate: latest?.date ?? null,
     observationLabel: latest ? (timeLabels[latest.date] ?? latest.date) : null,
     value: latest?.value ?? null,
