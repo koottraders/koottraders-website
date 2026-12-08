@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and FRED historical OHLC. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and public/data/fred-sp500-daily.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
+The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and FRED S&P 500 daily close. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and . The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
 
 ## ECB reference FX snapshot
 
@@ -29,18 +29,13 @@ The /workspace section is read-only and clearly identifies the value as a dated 
 
 Official source: https://ec.europa.eu/eurostat/web/main/data/database
 
-## FRED S&P 500 daily close snapshot
+## Market-data licensing boundary
 
-The build-time adapter requests the FRED public graph CSV download for series SP500, bounded to a rolling 180-calendar-day window using `cosd` and `coed`. The output is a daily closing index observation only; FRED does not provide OHLC values for this series through this feed. The parser accepts FRED's `observation_date,SP500` columns, skips sparse/missing observations (such as `.`), validates dates and positive numeric closes, and selects the latest valid dated observation.
+The S&P 500 series (FRED series `SP500`) is marked **Copyrighted: Pre-Approval Required**. FRED identifies S&P Dow Jones Indices LLC as the source and states that third-party copyrighted series may not be used beyond personal use without permission from the rights holder. Public access to a FRED page or CSV download does not grant redistribution rights. This repository therefore does not fetch, store, or display SP500 data. No replacement market series is included without verified public redistribution terms.
 
-The snapshot is written to `public/data/fred-sp500-daily.json` and records the official request URL, source, series ID/name, frequency, units, observation date, closing value, and build timestamp. Before every request, the script overwrites the file with an explicit unavailable state; HTTP failures, malformed CSV, or no valid observations leave a null close and no stale value. The request runs only during the build. The browser never calls FRED.
-
-The /workspace section is labelled S&P 500 daily close and explicitly does not describe the value as OHLC, live market data, an executable quote, or an investment signal.
-
-Official series: https://fred.stlouisfed.org/series/SP500
-Official CSV download: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500
-
-**Source limitation:** FRED's SP500 series page attributes the series to S&P Dow Jones Indices LLC and states that the data are copyrighted and users should review the copyright information before sharing. Confirm applicable redistribution permission before public production display.
+Official series and copyright notice: https://fred.stlouisfed.org/series/SP500
+FRED terms of use: https://fred.stlouisfed.org/legal/terms/
+FRED usage FAQ: https://fred.stlouisfed.org/legal/
 
 ## GitHub Pages
 
@@ -48,4 +43,4 @@ The Pages workflow builds and verifies main and feature branches, including pull
 
 ## Production boundaries
 
-The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB, Eurostat, and FRED data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
+The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB and Eurostat data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
