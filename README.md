@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs the ECB and Eurostat snapshot scripts before Next.js static export. They write public/data/ecb-reference-fx.json and public/data/eurostat-hicp-ea20.json. The browser never calls either provider API. If a request fails or has no valid observation, the corresponding script first writes and retains an explicit unavailable snapshot; failed requests cannot leave an older value in place. These best-effort data fetches do not block the site build.
+The production build runs best-effort build-time snapshots for ECB reference FX and Eurostat annual-average HICP. They write public/data/ecb-reference-fx.json and public/data/eurostat-hicp-ea20.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
 
 ## ECB reference FX snapshot
 
@@ -28,6 +28,14 @@ The build-time snapshot reads the public Eurostat JSON-stat API for dataset prc_
 The /workspace section is read-only and clearly identifies the value as a dated statistical reference—not live data, a current inflation estimate, or a trading signal. A provisional/flagged latest observation is marked partial. A failed request or a response without a valid observation writes an unavailable snapshot with no value. No browser-side Eurostat request is made.
 
 Official source: https://ec.europa.eu/eurostat/web/main/data/database
+
+## Market-data licensing boundary
+
+The S&P 500 series (FRED series `SP500`) is marked **Copyrighted: Pre-Approval Required**. FRED identifies S&P Dow Jones Indices LLC as the source and states that third-party copyrighted series may not be used beyond personal use without permission from the rights holder. Public access to a FRED page or CSV download does not grant redistribution rights. This repository therefore does not fetch, store, or display SP500 data. No replacement market series is included without verified public redistribution terms.
+
+Official series and copyright notice: https://fred.stlouisfed.org/series/SP500
+FRED terms of use: https://fred.stlouisfed.org/legal/terms/
+FRED usage FAQ: https://fred.stlouisfed.org/legal/
 
 ## GitHub Pages
 

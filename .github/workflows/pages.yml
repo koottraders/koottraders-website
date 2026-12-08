@@ -1,7 +1,7 @@
 name: Build and deploy KOOTTRADERS website to GitHub Pages
 on:
   push:
-    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx, feature/eurostat-macro-snapshot]
+    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx, feature/eurostat-macro-snapshot, feature/stooq-historical-snapshot]
   pull_request:
     branches: [main]
   workflow_dispatch:

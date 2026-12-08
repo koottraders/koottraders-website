@@ -21,18 +21,4 @@ export const readOnlySources: ReadOnlySource[] = [
     purpose: "European macroeconomic, labour, inflation, trade, and national statistics.",
     access: "Read-only public API",
   },
-  {
-    name: "Stooq",
-    priority: 3,
-    status: "Public source · no key",
-    purpose: "Delayed historical market observations and downloadable reference OHLC data.",
-    access: "Read-only public data",
-  },
-  {
-    name: "FRED",
-    priority: 4,
-    status: "Public source · account key may be required",
-    purpose: "U.S. economic series, policy indicators, and macro context.",
-    access: "Read-only API",
-  },
 ];
