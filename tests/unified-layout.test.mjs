@@ -23,7 +23,7 @@ test("dashboard keeps all research routes in the shared application shell", () =
   }
   assert.match(shell, /dash-sidebar/);
   assert.match(shell, /dash-nav-group/);
-  assert.match(css, /\.dash-layout\\{display:grid;grid-template-columns:224px/);
+  assert.ok(css.includes(".dash-layout{display:grid;grid-template-columns:224px"));
   assert.match(css, /Left-side dashboard module navigation/);
   assert.match(css, /Shared application design system/);
   assert.match(css, /\.dash-shell\{display:block/);
