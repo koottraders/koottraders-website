@@ -33,7 +33,14 @@ jobs:
       - name: Build static export (public data fetches are best-effort)
         run: npm run build
       - name: Verify static output and reference snapshots
-        run: test -s out/index.html && test -s out/workspace/index.html && test -s out/dashboard/index.html && test -s out/dashboard/macro/index.html && test -s out/dashboard/charts/index.html && test -s out/data/ecb-reference-fx.json && test -s out/data/eurostat-hicp-ea20.json
+        run: |
+          test -s out/index.html
+          test -s out/workspace/index.html
+          test -s out/dashboard/index.html
+          test -s out/dashboard/macro/index.html
+          test -s out/dashboard/charts/index.html
+          test -s out/data/ecb-reference-fx.json
+          test -s out/data/eurostat-hicp-ea20.json
           for route in intelligence scanner journal reports calendar news risk positioning bots system users; do test -s "out/dashboard/$route/index.html"; done
           grep -R -E '(/_next/static/|static/chunks/)' out/dashboard --include='*.html' >/dev/null
       - name: Setup Pages metadata
