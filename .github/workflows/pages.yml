@@ -1,7 +1,7 @@
 name: Build and deploy KOOTTRADERS website to GitHub Pages
 on:
   push:
-    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx]
+    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx, feature/eurostat-macro-snapshot]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,10 +30,10 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Typecheck
         run: npm run typecheck
-      - name: Build static export (ECB fetch is best-effort)
+      - name: Build static export (public data fetches are best-effort)
         run: npm run build
-      - name: Verify static output and ECB snapshot
-        run: test -s out/index.html && test -s out/workspace/index.html && test -s out/data/ecb-reference-fx.json
+      - name: Verify static output and reference snapshots
+        run: test -s out/index.html && test -s out/workspace/index.html && test -s out/data/ecb-reference-fx.json && test -s out/data/eurostat-hicp-ea20.json
       - name: Setup Pages metadata
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
