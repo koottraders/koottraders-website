@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs the ECB and Eurostat snapshot scripts before Next.js static export. They write public/data/ecb-reference-fx.json and public/data/eurostat-hicp-ea20.json. The browser never calls either provider API. If a request fails or has no valid observation, the corresponding script first writes and retains an explicit unavailable snapshot; failed requests cannot leave an older value in place. These best-effort data fetches do not block the site build.
+The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and Stooq historical OHLC. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and public/data/stooq-historical-ohlc.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
 
 ## ECB reference FX snapshot
 
@@ -29,10 +29,20 @@ The /workspace section is read-only and clearly identifies the value as a dated 
 
 Official source: https://ec.europa.eu/eurostat/web/main/data/database
 
+## Stooq historical OHLC snapshot
+
+The build-time adapter requests the public Stooq daily CSV endpoint for the S&P 500 index symbol ^spx. The request is bounded to the most recent 180 calendar days with explicit d1/d2 query parameters. The parser handles UTF-8 BOMs, quoted CSV fields, ascending or descending row order, and case-insensitive headers. It selects the latest dated row and validates all OHLC values and high/low consistency; it does not silently fall back to an older row when the latest dated row is malformed. Up to ten recent valid observations are retained.
+
+The snapshot records the exact bounded source URL, symbol, daily interval, latest observation date, latest OHLC and optional volume, and build timestamp. Missing volume produces a partial status; malformed CSV, missing OHLC, or request failures produce an unavailable snapshot with null latest values and an empty observations array. The snapshot is cleared before each request, so stale data cannot survive provider failures. Stooq is fetched only during the build; the browser never contacts Stooq.
+
+The /workspace section labels the series as delayed/historical reference data, not live prices, executable quotes, broker data, investment advice, or an investment signal. It displays the latest OHLCV values, recent daily observations, provenance, source link, status, and failure message.
+
+Official data request: https://stooq.com/q/d/l/?s=%5Espx&i=d
+
 ## GitHub Pages
 
 The Pages workflow builds and verifies main and feature branches, including pull requests targeting main. Only main uploads a Pages artifact and deploys it. The Next.js basePath behavior remains unchanged.
 
 ## Production boundaries
 
-The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB and Eurostat data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
+The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB, Eurostat, and Stooq data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
