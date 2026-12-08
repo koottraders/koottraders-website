@@ -14,10 +14,23 @@ The production build uses Next.js static export and writes to `out/`.
 
 ## GitHub Pages
 
-The Pages workflow runs install, production dependency audit, typecheck, build, and export-file verification on both `main` and `feature/product-ecosystem-foundation`. Only `main` uploads a Pages artifact and deploys. The project Pages base path is `/koottraders-website`; repository owner and deployment domain are not changed by this branch.
+The Pages workflow builds and verifies `main` and feature branches. Only `main` uploads a Pages artifact and deploys it.
+
+## Read-only research sources
+
+The workspace preview documents a priority order for free public sources:
+
+1. ECB SDMX — official euro-area reference FX and economic series.
+2. Eurostat — European macroeconomic and statistical data.
+3. Stooq — historical/delayed reference market observations.
+4. FRED — U.S. economic and policy series.
+
+The source registry is currently informational only. It does not fetch, cache, normalize, or present live observations. Data provenance, licensing review, rate limits, and provider availability must be validated before any source is enabled in the UI.
+
+FRED may require a free API key. Because GitHub Pages is static, browser-visible keys must be considered public and no secret API key should be placed in this repository or a `NEXT_PUBLIC_*` variable.
 
 ## Production boundaries
 
-`/workspace` is a clearly labeled preview. Market data, authentication, execution, broker connectivity, CRM, and AI integrations remain unavailable/disabled until real providers, credentials, entitlements, and secure server-side contracts are configured. The site does not claim live prices, live AI, live trading, or working broker integrations. Chart and scorecard visuals are illustrative only.
+`/workspace` is a clearly labeled preview. Market data, authentication, execution, broker connectivity, CRM, and AI integrations remain unavailable/disabled until real providers, server-side credentials, entitlement checks, and product policies are configured.
 
 No API keys or secrets belong in source control. `.env.example` contains only an empty non-secret placeholder.
