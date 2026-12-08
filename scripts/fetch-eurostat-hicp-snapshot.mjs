@@ -95,7 +95,7 @@ export async function writeUnavailableSnapshot(message = "Eurostat source unavai
     dataset: "prc_hicp_aind — HICP annual average indices",
     geography: "EA20 — Euro area (20 countries)",
     coicop: "CP00 — All-items HICP",
-    unit: "I15 — Index, 2015=100",
+    unit: "INX_A_AVG — Annual average index",
     observationDate: null,
     observationLabel: null,
     value: null,
