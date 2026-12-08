@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and Stooq historical OHLC. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and public/data/stooq-historical-ohlc.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
+The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and FRED historical OHLC. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and public/data/fred-sp500-daily.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
 
 ## ECB reference FX snapshot
 
@@ -29,15 +29,18 @@ The /workspace section is read-only and clearly identifies the value as a dated 
 
 Official source: https://ec.europa.eu/eurostat/web/main/data/database
 
-## Stooq historical OHLC snapshot
+## FRED S&P 500 daily close snapshot
 
-The build-time adapter requests the public Stooq daily CSV endpoint for the S&P 500 index symbol ^spx. The request is bounded to the most recent 180 calendar days with explicit d1/d2 query parameters. The parser handles UTF-8 BOMs, quoted CSV fields, ascending or descending row order, and case-insensitive headers. It selects the latest dated row and validates all OHLC values and high/low consistency; it does not silently fall back to an older row when the latest dated row is malformed. Up to ten recent valid observations are retained.
+The build-time adapter requests the FRED public graph CSV download for series SP500, bounded to a rolling 180-calendar-day window using `cosd` and `coed`. The output is a daily closing index observation only; FRED does not provide OHLC values for this series through this feed. The parser accepts FRED's `observation_date,SP500` columns, skips sparse/missing observations (such as `.`), validates dates and positive numeric closes, and selects the latest valid dated observation.
 
-The snapshot records the exact bounded source URL, symbol, daily interval, latest observation date, latest OHLC and optional volume, and build timestamp. Missing volume produces a partial status; malformed CSV, missing OHLC, or request failures produce an unavailable snapshot with null latest values and an empty observations array. The snapshot is cleared before each request, so stale data cannot survive provider failures. Stooq is fetched only during the build; the browser never contacts Stooq.
+The snapshot is written to `public/data/fred-sp500-daily.json` and records the official request URL, source, series ID/name, frequency, units, observation date, closing value, and build timestamp. Before every request, the script overwrites the file with an explicit unavailable state; HTTP failures, malformed CSV, or no valid observations leave a null close and no stale value. The request runs only during the build. The browser never calls FRED.
 
-The /workspace section labels the series as delayed/historical reference data, not live prices, executable quotes, broker data, investment advice, or an investment signal. It displays the latest OHLCV values, recent daily observations, provenance, source link, status, and failure message.
+The /workspace section is labelled S&P 500 daily close and explicitly does not describe the value as OHLC, live market data, an executable quote, or an investment signal.
 
-Official data request: https://stooq.com/q/d/l/?s=%5Espx&i=d
+Official series: https://fred.stlouisfed.org/series/SP500
+Official CSV download: https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500
+
+**Source limitation:** FRED's SP500 series page attributes the series to S&P Dow Jones Indices LLC and states that the data are copyrighted and users should review the copyright information before sharing. Confirm applicable redistribution permission before public production display.
 
 ## GitHub Pages
 
@@ -45,4 +48,4 @@ The Pages workflow builds and verifies main and feature branches, including pull
 
 ## Production boundaries
 
-The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB, Eurostat, and Stooq data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
+The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB, Eurostat, and FRED data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.

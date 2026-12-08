@@ -1,0 +1,13 @@
+{
+  "status": "unavailable",
+  "source": "FRED (Federal Reserve Bank of St. Louis), sourced from S&P Dow Jones Indices LLC",
+  "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-06-11&coed=2026-12-08",
+  "seriesId": "SP500",
+  "seriesName": "S&P 500",
+  "frequency": "Daily, close",
+  "units": "Index, Not Seasonally Adjusted",
+  "observationDate": null,
+  "close": null,
+  "buildGeneratedAt": null,
+  "availabilityMessage": "No build-time snapshot has been generated yet."
+}
