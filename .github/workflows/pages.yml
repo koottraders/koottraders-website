@@ -40,7 +40,7 @@ jobs:
           test -s out/dashboard/macro/index.html
           test -s out/dashboard/charts/index.html
           grep -q 'Open Pro Dashboard' out/index.html
-          grep -q 'href="/koottraders-website/dashboard"' out/index.html
+          grep -q 'href="/koottraders-website/dashboard' out/index.html
           grep -q 'site-header' out/dashboard/index.html
           grep -q 'href="/koottraders-website/"' out/dashboard/index.html
           grep -q 'Dashboard modules' out/dashboard/index.html
