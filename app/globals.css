@@ -1,0 +1,10 @@
+@import "../styles.css";
+
+/* Preview-only UI states; the original KOOTTRADERS stylesheet remains the design source. */
+.reveal{opacity:1;transform:none}
+.chart-placeholder{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(to bottom,transparent 0,transparent 48px,var(--line-soft) 49px),repeating-linear-gradient(to right,transparent 0,transparent 72px,var(--line-soft) 73px)}
+.chart-placeholder span{position:relative;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--gold);font:600 10px "IBM Plex Mono",monospace;letter-spacing:.08em;text-align:center}
+.terminal-status{color:var(--muted)}.terminal-status span{background:var(--muted)}
+.workspace-preview{min-height:70vh;padding:140px 4.2vw 90px}.workspace-preview h1{font:800 clamp(42px,5vw,68px)/1.02 "Manrope",sans-serif;letter-spacing:-.05em}.workspace-preview h1 em{color:var(--muted);font-style:normal}.workspace-preview>p{max-width:720px;color:var(--muted);line-height:1.8}.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}.workspace-tile{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.workspace-tile small{color:var(--gold);font:600 10px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}.workspace-tile h2{font-size:18px}.workspace-tile p{color:var(--muted);font-size:13px;line-height:1.7}.status-disabled{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:10px}
+@media(max-width:820px){.workspace-preview{padding:110px 20px 70px}.workspace-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.workspace-preview{padding:100px 16px 60px}.workspace-grid{grid-template-columns:1fr}}

@@ -1,24 +1,23 @@
-# KOOTTRADERS
+# KOOTTRADERS Website
 
-A private, responsive market-intelligence landing experience built from the KOOTTRADERS product requirements.
+Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeScript, and the App Router. The original responsive design stylesheet is retained in `styles.css` and imported by `app/globals.css`.
 
-## Run locally
+## Local development
 
-```bash
-python3 -m http.server 4173
-```
+- Node.js 22+
+- `npm install`
+- `npm run dev`
+- `npm run typecheck`
+- `npm run build`
 
-Open `http://localhost:4173`.
+The production build uses Next.js static export and writes to `out/`.
 
-## Features
+## GitHub Pages
 
-- Premium dark institutional visual system
-- Responsive desktop, tablet, and mobile navigation
-- Light/dark theme preference
-- Market intelligence and provenance sections
-- Evidence, methodology, risk, and access messaging
-- Scroll-reveal motion and active section navigation
+The Pages workflow runs install, production dependency audit, typecheck, build, and export-file verification on both `main` and `feature/product-ecosystem-foundation`. Only `main` uploads a Pages artifact and deploys. The project Pages base path is `/koottraders-website`; repository owner and deployment domain are not changed by this branch.
 
-## Production boundary
+## Production boundaries
 
-This website is a research and marketing implementation. It does not invent live market prices, place trades, connect to a broker, or claim live AI or automation availability. Connect real services and provider entitlements only after reviewing the production contracts and data-licensing requirements.
+`/workspace` is a clearly labeled preview. Market data, authentication, execution, broker connectivity, CRM, and AI integrations remain unavailable/disabled until real providers, credentials, entitlements, and secure server-side contracts are configured. The site does not claim live prices, live AI, live trading, or working broker integrations. Chart and scorecard visuals are illustrative only.
+
+No API keys or secrets belong in source control. `.env.example` contains only an empty non-secret placeholder.
