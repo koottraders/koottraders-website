@@ -79,6 +79,19 @@ export default function FredMacroPanel() {
         <span>{state.retrievedAt ? `Worker retrieved: ${new Date(state.retrievedAt).toLocaleString("en-US", { timeZone: "UTC", hour12: false })} UTC` : "No fresh Worker response"}</span>
         <button type="button" onClick={() => void refresh() } disabled={loading}>{loading ? "Refreshing…" : "Refresh macro data"}</button>
       </div>
+      <div className="fred-series-links" aria-label="Official FRED series links">
+        <strong>Official FRED series pages</strong>
+        <div>
+          <a href={SERIES_URLS.DFF} target="_blank" rel="noreferrer">DFF ↗</a>
+          <a href={SERIES_URLS.CPIAUCSL} target="_blank" rel="noreferrer">CPIAUCSL ↗</a>
+          <a href={SERIES_URLS.UNRATE} target="_blank" rel="noreferrer">UNRATE ↗</a>
+          <a href={SERIES_URLS.DGS10} target="_blank" rel="noreferrer">DGS10 ↗</a>
+          <a href={SERIES_URLS.DGS2} target="_blank" rel="noreferrer">DGS2 ↗</a>
+          <a href={SERIES_URLS.DFII10} target="_blank" rel="noreferrer">DFII10 ↗</a>
+          <a href={SERIES_URLS.T5YIE} target="_blank" rel="noreferrer">T5YIE ↗</a>
+          <a href={SERIES_URLS.T10YIE} target="_blank" rel="noreferrer">T10YIE ↗</a>
+        </div>
+      </div>
       <p className="ecb-disclaimer">Source: Federal Reserve Bank of St. Louis, FRED. Attribution and terms: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noreferrer">FRED</a>. Each tile links to its official series. SP500 is not requested or displayed. No FRED key is present in this website repository.</p>
     </section>
   );
