@@ -1,0 +1,14 @@
+{
+  "status": "unavailable",
+  "source": "European Central Bank (ECB) Data Portal — SDMX",
+  "sourceUrl": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+GBP+CHF+JPY+CAD+AUD.EUR.SP00.A?lastNObservations=1&format=csvdata&detail=dataonly",
+  "dataset": "EXR · daily reference exchange rates · spot · average",
+  "baseCurrency": "EUR",
+  "units": "Units of the quoted currency per 1 EUR",
+  "observationDate": null,
+  "buildGeneratedAt": null,
+  "expectedCurrencies": ["USD", "GBP", "CHF", "JPY", "CAD", "AUD"],
+  "missingCurrencies": ["USD", "GBP", "CHF", "JPY", "CAD", "AUD"],
+  "observations": [],
+  "availabilityMessage": "No build-time snapshot has been generated yet."
+}

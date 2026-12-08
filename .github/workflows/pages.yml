@@ -1,19 +1,17 @@
 name: Build and deploy KOOTTRADERS website to GitHub Pages
-
 on:
   push:
-    branches: [main, feature/product-ecosystem-foundation]
+    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,14 +24,16 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Run snapshot parser tests
+        run: npm test
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - name: Typecheck
         run: npm run typecheck
-      - name: Build static export
+      - name: Build static export (ECB fetch is best-effort)
         run: npm run build
-      - name: Verify static output
-        run: test -s out/index.html && test -s out/workspace/index.html
+      - name: Verify static output and ECB snapshot
+        run: test -s out/index.html && test -s out/workspace/index.html && test -s out/data/ecb-reference-fx.json
       - name: Setup Pages metadata
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5

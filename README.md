@@ -1,36 +1,30 @@
 # KOOTTRADERS Website
 
-Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeScript, and the App Router. The original responsive design stylesheet is retained in `styles.css` and imported by `app/globals.css`.
+Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeScript, and the App Router. The original responsive design stylesheet is retained in styles.css and imported by app/globals.css.
 
 ## Local development
 
 - Node.js 22+
-- `npm install`
-- `npm run dev`
-- `npm run typecheck`
-- `npm run build`
+- npm install
+- npm run dev
+- npm test
+- npm run typecheck
+- npm run build
 
-The production build uses Next.js static export and writes to `out/`.
+The production build runs scripts/fetch-ecb-snapshot.mjs before Next.js static export and writes public/data/ecb-reference-fx.json. The browser never calls the ECB API. If the endpoint is unavailable or returns no valid observations, the script writes an explicit unavailable snapshot and the build continues.
+
+## ECB reference FX snapshot
+
+The snapshot requests the ECB EXR daily spot reference series for USD, GBP, CHF, JPY, CAD, and AUD, quoted as units of the foreign currency per 1 EUR. It records source, exact request URL, dataset, units, observation date(s), build generation time, and each observation.
+
+The /workspace page labels these values Reference—not live, shows per-currency observation dates and source provenance, and displays an unavailable state instead of fabricated values when the build-time request fails. It is a static build snapshot and does not refresh in the browser.
+
+Official source: https://data.ecb.europa.eu/help/api/data-examples
 
 ## GitHub Pages
 
-The Pages workflow builds and verifies `main` and feature branches. Only `main` uploads a Pages artifact and deploys it.
-
-## Read-only research sources
-
-The workspace preview documents a priority order for free public sources:
-
-1. ECB SDMX — official euro-area reference FX and economic series.
-2. Eurostat — European macroeconomic and statistical data.
-3. Stooq — historical/delayed reference market observations.
-4. FRED — U.S. economic and policy series.
-
-The source registry is currently informational only. It does not fetch, cache, normalize, or present live observations. Data provenance, licensing review, rate limits, and provider availability must be validated before any source is enabled in the UI.
-
-FRED may require a free API key. Because GitHub Pages is static, browser-visible keys must be considered public and no secret API key should be placed in this repository or a `NEXT_PUBLIC_*` variable.
+The Pages workflow builds and verifies main and feature branches, including pull requests targeting main. Only main uploads a Pages artifact and deploys it. The Next.js basePath behavior remains unchanged.
 
 ## Production boundaries
 
-`/workspace` is a clearly labeled preview. Market data, authentication, execution, broker connectivity, CRM, and AI integrations remain unavailable/disabled until real providers, server-side credentials, entitlement checks, and product policies are configured.
-
-No API keys or secrets belong in source control. `.env.example` contains only an empty non-secret placeholder.
+The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB data is statistical reference data only; it is not a live feed, quote, or trading signal. No API keys, credentials, or paid services are required or introduced.
