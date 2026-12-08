@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs best-effort build-time snapshots for ECB reference FX, Eurostat annual-average HICP, and FRED S&P 500 daily close. They write public/data/ecb-reference-fx.json, public/data/eurostat-hicp-ea20.json, and . The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
+The production build runs best-effort build-time snapshots for ECB reference FX and Eurostat annual-average HICP. They write public/data/ecb-reference-fx.json and public/data/eurostat-hicp-ea20.json. The browser never calls any of these provider APIs. Each script writes an explicit unavailable snapshot before requesting data and overwrites it on failure, so stale values cannot survive a failed fetch. Provider outages do not block the static site build.
 
 ## ECB reference FX snapshot
 
