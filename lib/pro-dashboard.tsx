@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 
 export type DashboardPageProps = {
@@ -60,15 +64,21 @@ export function DataTable({ title, rows }: { title: string; rows: Array<[string,
 }
 
 export default function DashboardShell({ title, eyebrow, description, status = "Preview mode", children }: DashboardPageProps) {
+  const pathname = usePathname();
+  useEffect(() => {
+    document.body.classList.toggle("light", window.localStorage.getItem("koottraders-theme") === "light");
+  }, []);
+
   return <main className="dash-shell">
     <aside className="dash-sidebar">
       <Link className="dash-brand" href="/dashboard" aria-label="KOOTTRADERS dashboard home"><span>KT</span><strong>KOOTTRADERS<small>INSTITUTIONAL RESEARCH</small></strong></Link>
+      <Link className="dash-site-link" href="/">← Back to Website</Link>
       <div className="dash-workspace-label">RESEARCH WORKSPACE</div>
-      <nav aria-label="Professional dashboard navigation">{navGroups.map(group => <section className="dash-nav-group" key={group.title}><h2>{group.title}</h2>{group.items.map(item => <Link href={item.href} key={item.href} aria-current={item.href === "/dashboard" ? (title === "Dashboard" ? "page" : undefined) : undefined}><b aria-hidden="true">{item.icon}</b><span>{item.label}</span></Link>)}</section>)}</nav>
+      <nav aria-label="Professional dashboard navigation">{navGroups.map(group => <section className="dash-nav-group" key={group.title}><h2>{group.title}</h2>{group.items.map(item => <Link href={item.href} key={item.href} aria-current={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}><b aria-hidden="true">{item.icon}</b><span>{item.label}</span></Link>)}</section>)}</nav>
       <div className="dash-sidebar-foot"><i/>STATIC PREVIEW BUILD<small>NO LIVE MARKET CONNECTION</small></div>
     </aside>
     <section className="dash-content">
-      <header className="dash-topbar"><div><small>KOOTTRADERS / RESEARCH</small><h1>{title}</h1></div><div className="dash-actions"><span className="dash-live">{status}</span><Link href="/workspace">Workspace</Link></div></header>
+      <header className="dash-topbar"><div><small>KOOTTRADERS / RESEARCH</small><h1>{title}</h1></div><div className="dash-actions"><span className="dash-live">{status}</span><Link href="/workspace">Workspace</Link><Link className="dash-website-link" href="/">KOOTTRADERS Website</Link></div></header>
       <div className="dash-page-heading"><div><span className="dash-eyebrow">{eyebrow}</span><p className="dash-description">{description}</p></div><span className="dash-preview-tag">ILLUSTRATIVE · NOT LIVE</span></div>
       {children ?? <>
         <div className="dash-metrics">
