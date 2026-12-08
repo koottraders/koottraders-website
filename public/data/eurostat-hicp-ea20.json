@@ -1,0 +1,15 @@
+{
+  "status": "unavailable",
+  "source": "Eurostat — Dissemination API (JSON-stat)",
+  "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?geo=EA20&coicop=CP00&unit=INX_A_AVG&lang=en",
+  "dataset": "prc_hicp_aind — HICP annual average indices",
+  "geography": "EA20 — Euro area (20 countries)",
+  "coicop": "CP00 — All-items HICP",
+  "unit": "INX_A_AVG — Annual average index",
+  "observationDate": null,
+  "observationLabel": null,
+  "value": null,
+  "observationStatus": null,
+  "buildGeneratedAt": "2026-12-08T14:47:03.553Z",
+  "availabilityMessage": "Snapshot will be populated by the next build-time Eurostat request."
+}

@@ -11,7 +11,7 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 - npm run typecheck
 - npm run build
 
-The production build runs scripts/fetch-ecb-snapshot.mjs before Next.js static export and writes public/data/ecb-reference-fx.json. The browser never calls the ECB API. If the endpoint is unavailable or returns no valid observations, the script writes an explicit unavailable snapshot and the build continues.
+The production build runs the ECB and Eurostat snapshot scripts before Next.js static export. They write public/data/ecb-reference-fx.json and public/data/eurostat-hicp-ea20.json. The browser never calls either provider API. If a request fails or has no valid observation, the corresponding script first writes and retains an explicit unavailable snapshot; failed requests cannot leave an older value in place. These best-effort data fetches do not block the site build.
 
 ## ECB reference FX snapshot
 
@@ -21,10 +21,18 @@ The /workspace page labels these values Reference—not live, shows per-currency
 
 Official source: https://data.ecb.europa.eu/help/api/data-examples
 
+## Eurostat HICP annual-average snapshot
+
+The build-time snapshot reads the public Eurostat JSON-stat API for dataset prc_hicp_aind, filtered to geo=EA20, coicop=CP00, and unit=INX_A_AVG (annual average index). The parser discovers dimension positions by dimension name and flattens coordinates using the response's declared dimension sizes, so it does not depend on a fixed dimension order. It selects the latest valid observation and records the source, exact URL, dataset, geography, COICOP aggregate, unit, observation date, observation status, and build timestamp.
+
+The /workspace section is read-only and clearly identifies the value as a dated statistical reference—not live data, a current inflation estimate, or a trading signal. A provisional/flagged latest observation is marked partial. A failed request or a response without a valid observation writes an unavailable snapshot with no value. No browser-side Eurostat request is made.
+
+Official source: https://ec.europa.eu/eurostat/web/main/data/database
+
 ## GitHub Pages
 
 The Pages workflow builds and verifies main and feature branches, including pull requests targeting main. Only main uploads a Pages artifact and deploys it. The Next.js basePath behavior remains unchanged.
 
 ## Production boundaries
 
-The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB data is statistical reference data only; it is not a live feed, quote, or trading signal. No API keys, credentials, or paid services are required or introduced.
+The workspace remains a preview. Authentication, broker connectivity, trading/execution, portfolio services, CRM, and AI integrations remain unavailable/disabled. ECB and Eurostat data are dated statistical references only; they are not live feeds, executable quotes, investment signals, or broker data. No API keys, credentials, dependencies, or paid services are required or introduced.
