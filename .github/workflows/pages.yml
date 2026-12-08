@@ -1,7 +1,7 @@
 name: Build and deploy KOOTTRADERS website to GitHub Pages
 on:
   push:
-    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx, feature/eurostat-macro-snapshot, feature/stooq-historical-snapshot, feature/pro-dashboard, feature/unified-website-dashboard]
+    branches: [main, feature/product-ecosystem-foundation, feature/ecb-reference-fx, feature/eurostat-macro-snapshot, feature/stooq-historical-snapshot, feature/pro-dashboard, feature/unified-website-dashboard, feature/unified-design-system]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -40,9 +40,10 @@ jobs:
           test -s out/dashboard/macro/index.html
           test -s out/dashboard/charts/index.html
           grep -q 'Open Pro Dashboard' out/index.html
-          grep -q 'href="./dashboard/"' out/index.html
-          grep -q 'KOOTTRADERS Website' out/dashboard/index.html
+          grep -q 'href="/koottraders-website/dashboard' out/index.html
+          grep -q 'site-header' out/dashboard/index.html
           grep -q 'href="/koottraders-website/"' out/dashboard/index.html
+          grep -q 'Dashboard modules' out/dashboard/index.html
           test -s out/data/ecb-reference-fx.json
           test -s out/data/eurostat-hicp-ea20.json
           for route in intelligence scanner journal reports calendar news risk positioning bots system users; do test -s "out/dashboard/$route/index.html"; done

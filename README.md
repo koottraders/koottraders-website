@@ -1,10 +1,10 @@
 # KOOTTRADERS Website
 
-Responsive institutional-style KOOTTRADERS product built with Next.js 15, TypeScript, and the App Router. The public homepage (`/`) and Pro Dashboard (`/dashboard`) are integrated sections of the same site, with direct navigation in both directions. The original responsive design stylesheet is retained in styles.css and imported by app/globals.css.
+Responsive institutional-style KOOTTRADERS application built with Next.js 15, TypeScript, and the App Router. The public website, Pro Dashboard, data workspace, and all research modules share one root application layout, responsive navigation, typography, colour tokens, and component styling. Dashboard functionality and existing routes remain within the same application; no second website or separate deployment is required. The shared design tokens and public-site stylesheet are imported through app/globals.css.
 
 ## Local development
 
-The public homepage introduces the platform and links directly to the Pro Dashboard; the dashboard links back to the public website and retains the separate `/workspace` preview. Run `npm run dev` and open `http://localhost:3000/` or `http://localhost:3000/dashboard` to inspect the unified experience. GitHub Pages project-site links use Next.js routing or relative homepage URLs so the repository base path is preserved.
+The shared header is rendered once by the root layout on every route. The dashboard uses the same visual tokens and typography, with a compact secondary module navigation for its existing research routes. Run `npm run dev` and open `http://localhost:3000/`, `http://localhost:3000/dashboard`, or `http://localhost:3000/workspace` to inspect the unified application. GitHub Pages project-site links use Next.js routing so the repository base path is preserved.
 
 The Pro Dashboard remains a preview, not a production trading terminal. Its charts and sample metrics are illustrative and must not be interpreted as live market data.
 

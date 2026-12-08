@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
 import type { ReactNode } from "react";
 
 export type DashboardPageProps = {
@@ -14,45 +13,45 @@ export type DashboardPageProps = {
 };
 
 export const navGroups = [
-  { title: "MAIN", items: [
-    { label: "Overview", href: "/dashboard", icon: "⌂" },
-    { label: "Intelligence", href: "/dashboard/intelligence", icon: "◫" },
-    { label: "Scanner", href: "/dashboard/scanner", icon: "⌁" },
-    { label: "Charts", href: "/dashboard/charts", icon: "⌾" },
-    { label: "Journal", href: "/dashboard/journal", icon: "▤" },
-    { label: "Reports", href: "/dashboard/reports", icon: "▣" },
+  { title: "WORKSPACE", items: [
+    { label: "Overview", href: "/dashboard" },
+    { label: "Intelligence", href: "/dashboard/intelligence" },
+    { label: "Scanner", href: "/dashboard/scanner" },
+    { label: "Charts", href: "/dashboard/charts" },
+    { label: "Journal", href: "/dashboard/journal" },
+    { label: "Reports", href: "/dashboard/reports" },
   ]},
   { title: "MACRO & REGIME", items: [
-    { label: "Macro desk", href: "/dashboard/macro", icon: "⌗" },
-    { label: "Economic calendar", href: "/dashboard/calendar", icon: "▦" },
-    { label: "News monitor", href: "/dashboard/news", icon: "◉" },
+    { label: "Macro desk", href: "/dashboard/macro" },
+    { label: "Economic calendar", href: "/dashboard/calendar" },
+    { label: "News monitor", href: "/dashboard/news" },
   ]},
   { title: "POSITIONING & FLOW", items: [
-    { label: "Risk monitor", href: "/dashboard/risk", icon: "⚖" },
-    { label: "Positioning", href: "/dashboard/positioning", icon: "⇄" },
-    { label: "Strategy bots", href: "/dashboard/bots", icon: "◈" },
+    { label: "Risk monitor", href: "/dashboard/risk" },
+    { label: "Positioning", href: "/dashboard/positioning" },
+    { label: "Strategy bots", href: "/dashboard/bots" },
   ]},
-  { title: "SYSTEM & ADMIN", items: [
-    { label: "System status", href: "/dashboard/system", icon: "◎" },
-    { label: "User access", href: "/dashboard/users", icon: "♙" },
+  { title: "SYSTEM", items: [
+    { label: "System status", href: "/dashboard/system" },
+    { label: "User access", href: "/dashboard/users" },
   ]},
 ];
+
+export function Metric({ label, value, change, tone = "neutral" }: { label: string; value: string; change: string; tone?: "positive" | "negative" | "neutral" }) {
+  return <article className="dash-metric"><small>{label}</small><strong>{value}</strong><span className={`dash-change ${tone}`}>{change}</span></article>;
+}
 
 function PreviewChart({ purple = false }: { purple?: boolean }) {
   const points = purple
     ? "0,78 54,72 102,76 150,61 200,66 250,52 300,58 350,42 400,48 450,34 500,39 550,26 600,22"
     : "0,72 54,62 102,55 150,58 200,43 250,49 300,29 350,35 400,20 450,27 500,11 550,19 600,8";
-  const color = purple ? "#9a8cff" : "#27d7c3";
+  const color = purple ? "var(--gold)" : "#27a99b";
   return <svg viewBox="0 0 600 105" role="img" aria-label="Illustrative synthetic chart, not market data" preserveAspectRatio="none">
-    <defs><linearGradient id={purple ? "dash-area-purple" : "dash-area-cyan"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity=".25"/><stop offset="1" stopColor={color} stopOpacity="0"/></linearGradient></defs>
-    {[20,40,60,80].map(y => <line key={y} x1="0" x2="600" y1={y} y2={y} className="dash-gridline"/>)}
+    <defs><linearGradient id={purple ? "dash-area-purple" : "dash-area-cyan"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity=".2"/><stop offset="1" stopColor={color} stopOpacity="0"/></linearGradient></defs>
+    {[20,40,60,80].map(y => <line key={y} x1="0" x2="600" y1={y} y2={y} className="dash-gridline"/> )}
     <polygon points={`0,105 ${points} 600,105`} fill={`url(#${purple ? "dash-area-purple" : "dash-area-cyan"})`}/>
     <polyline points={points} fill="none" stroke={color} strokeWidth="3" vectorEffect="non-scaling-stroke"/>
   </svg>;
-}
-
-export function Metric({ label, value, change, tone = "neutral" }: { label: string; value: string; change: string; tone?: "positive" | "negative" | "neutral" }) {
-  return <article className="dash-metric"><small>{label}</small><strong>{value}</strong><span className={`dash-change ${tone}`}>{change}</span></article>;
 }
 
 export function ChartPanel({ title, subtitle, purple = false }: { title: string; subtitle: string; purple?: boolean }) {
@@ -65,21 +64,20 @@ export function DataTable({ title, rows }: { title: string; rows: Array<[string,
 
 export default function DashboardShell({ title, eyebrow, description, status = "Preview mode", children }: DashboardPageProps) {
   const pathname = usePathname();
-  useEffect(() => {
-    document.body.classList.toggle("light", window.localStorage.getItem("koottraders-theme") === "light");
-  }, []);
-
   return <main className="dash-shell">
-    <aside className="dash-sidebar">
-      <Link className="dash-brand" href="/dashboard" aria-label="KOOTTRADERS dashboard home"><span>KT</span><strong>KOOTTRADERS<small>INSTITUTIONAL RESEARCH</small></strong></Link>
-      <Link className="dash-site-link" href="/">← Back to Website</Link>
-      <div className="dash-workspace-label">RESEARCH WORKSPACE</div>
-      <nav aria-label="Professional dashboard navigation">{navGroups.map(group => <section className="dash-nav-group" key={group.title}><h2>{group.title}</h2>{group.items.map(item => <Link href={item.href} key={item.href} aria-current={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}><b aria-hidden="true">{item.icon}</b><span>{item.label}</span></Link>)}</section>)}</nav>
-      <div className="dash-sidebar-foot"><i/>STATIC PREVIEW BUILD<small>NO LIVE MARKET CONNECTION</small></div>
-    </aside>
     <section className="dash-content">
-      <header className="dash-topbar"><div><small>KOOTTRADERS / RESEARCH</small><h1>{title}</h1></div><div className="dash-actions"><span className="dash-live">{status}</span><Link href="/workspace">Workspace</Link><Link className="dash-website-link" href="/">KOOTTRADERS Website</Link></div></header>
-      <div className="dash-page-heading"><div><span className="dash-eyebrow">{eyebrow}</span><p className="dash-description">{description}</p></div><span className="dash-preview-tag">ILLUSTRATIVE · NOT LIVE</span></div>
+      <div className="dash-workspace-bar">
+        <div><span className="section-kicker">PROFESSIONAL WORKSPACE</span><p>Research modules</p></div>
+        <span className="dash-live">{status}</span>
+      </div>
+      <nav className="dash-module-nav" aria-label="Dashboard modules">
+        {navGroups.flatMap(group => group.items).map(item => <Link href={item.href} key={item.href} aria-current={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}>{item.label}</Link>)}
+        <Link href="/workspace">Data workspace</Link>
+      </nav>
+      <header className="dash-page-heading">
+        <div><span className="dash-eyebrow">{eyebrow}</span><h1>{title}</h1><p className="dash-description">{description}</p></div>
+        <span className="dash-preview-tag">ILLUSTRATIVE · NOT LIVE</span>
+      </header>
       {children ?? <>
         <div className="dash-metrics">
           <Metric label="MARKET DATA" value="UNAVAILABLE" change="No live provider connected"/>
