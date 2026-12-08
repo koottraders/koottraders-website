@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMacroPayload, unavailableMacroState, WORKER_MACRO_ENDPOINT } from "../lib/fred-macro-contract.mjs";
+import { parseMacroPayload, parseMacroHttpResponse, unavailableMacroState, WORKER_MACRO_ENDPOINT } from "../lib/fred-macro-contract.mjs";
 
 const now = Date.parse("2026-12-08T16:30:00.000Z");
 const observation = (value, date = "2026-12-07") => ({ value, date });
@@ -86,4 +86,27 @@ test("explicit unavailable state always has an empty observation list", () => {
   assert.equal(result.status, "unavailable");
   assert.deepEqual(result.observations, []);
   assert.equal(result.message, "network error");
+});
+
+test("HTTP error response is unavailable and exposes no prior values", async () => {
+  const response = new Response(JSON.stringify(payload()), { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  const result = await parseMacroHttpResponse(response, { now });
+  assert.equal(result.status, "unavailable");
+  assert.deepEqual(result.observations, []);
+  assert.match(result.message, /HTTP 502/);
+});
+
+test("non-JSON and malformed JSON responses are unavailable", async () => {
+  const html = new Response("<html>error</html>", { status: 200, headers: { "content-type": "text/html" } });
+  const badJson = new Response("{bad", { status: 200, headers: { "content-type": "application/json" } });
+  assert.equal((await parseMacroHttpResponse(html, { now })).observations.length, 0);
+  assert.equal((await parseMacroHttpResponse(badJson, { now })).status, "unavailable");
+});
+
+test("fresh HTTP JSON response parses and respects no-store header from Worker", async () => {
+  const response = new Response(JSON.stringify(payload()), { status: 200, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  assert.match(response.headers.get("cache-control"), /no-store/);
+  const result = await parseMacroHttpResponse(response, { now });
+  assert.equal(result.status, "connected");
+  assert.equal(result.observations.length, 8);
 });
