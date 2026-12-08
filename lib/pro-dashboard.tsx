@@ -70,10 +70,21 @@ export default function DashboardShell({ title, eyebrow, description, status = "
         <div><span className="section-kicker">PROFESSIONAL WORKSPACE</span><p>Research modules</p></div>
         <span className="dash-live">{status}</span>
       </div>
-      <nav className="dash-module-nav" aria-label="Dashboard modules">
-        {navGroups.flatMap(group => group.items).map(item => <Link href={item.href} key={item.href} aria-current={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}>{item.label}</Link>)}
-        <Link href="/workspace">Data workspace</Link>
-      </nav>
+      <div className="dash-layout">
+        <aside className="dash-sidebar" aria-label="Dashboard navigation">
+          <div className="dash-sidebar-heading"><span className="section-kicker">NAVIGATION</span><strong>Research modules</strong></div>
+          <nav className="dash-module-nav" aria-label="Dashboard modules">
+            {navGroups.map(group => <section className="dash-nav-group" key={group.title}>
+              <h2>{group.title}</h2>
+              {group.items.map(item => <Link href={item.href} key={item.href} aria-current={pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}>{item.label}</Link>)}
+            </section>)}
+            <section className="dash-nav-group dash-nav-group-utility">
+              <h2>DATA</h2>
+              <Link href="/workspace" aria-current={pathname === "/workspace" ? "page" : undefined}>Data workspace</Link>
+            </section>
+          </nav>
+        </aside>
+        <section className="dash-main">
       <header className="dash-page-heading">
         <div><span className="dash-eyebrow">{eyebrow}</span><h1>{title}</h1><p className="dash-description">{description}</p></div>
         <span className="dash-preview-tag">ILLUSTRATIVE · NOT LIVE</span>
@@ -95,7 +106,9 @@ export default function DashboardShell({ title, eyebrow, description, status = "
           ]}/>
         </div>
       </>}
-      <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>
+      <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>      <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>
+        </section>
+      </div>
     </section>
   </main>;
 }
