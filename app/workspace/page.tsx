@@ -15,7 +15,6 @@ const modules=[
 function getSnapshot<T>(file:string):T{return JSON.parse(readFileSync(join(process.cwd(),"public","data",file),"utf8")) as T;}
 function generatedAt(value:string|null){return value?new Date(value).toISOString().replace("T"," ").replace(".000Z"," UTC"):"Not generated";}
 function stateLabel(status:"available"|"partial"|"unavailable"){return status==="available"?"Snapshot available":status==="partial"?"Partial snapshot":"Data unavailable";}
-function price(value:number|null){return value===null?"—":value.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 export default function WorkspacePage(){
 const snapshot=getSnapshot<EcbSnapshot>("ecb-reference-fx.json");
 const eurostat=getSnapshot<EurostatSnapshot>("eurostat-hicp-ea20.json");
