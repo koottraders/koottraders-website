@@ -21,11 +21,4 @@ export const readOnlySources: ReadOnlySource[] = [
     purpose: "European macroeconomic, labour, inflation, trade, and national statistics.",
     access: "Read-only public API",
   },
-  {
-    name: "FRED",
-    priority: 3,
-    status: "Public source · no key",
-    purpose: "Official U.S. economic and market reference series, including the S&P 500 daily close.",
-    access: "Read-only public CSV download",
-  },
 ];
