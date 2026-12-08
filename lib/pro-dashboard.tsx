@@ -106,7 +106,7 @@ export default function DashboardShell({ title, eyebrow, description, status = "
           ]}/>
         </div>
       </>}
-      <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>      <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>
+          <footer className="dash-footer"><span>KOOTTRADERS · INSTITUTIONAL RESEARCH PREVIEW</span><span>NO LIVE DATA · NO EXECUTION · NO PRIVATE ADMIN</span></footer>
         </section>
       </div>
     </section>
