@@ -40,6 +40,11 @@ jobs:
           test -s out/dashboard/macro/index.html
           test -s out/dashboard/charts/index.html
           grep -q 'Open Pro Dashboard' out/index.html
+          grep -q 'RESEARCH PREVIEW' out/index.html
+          grep -q 'mobile-module-links' out/index.html
+          grep -q 'mobile-module-links' out/dashboard/index.html
+          test "$(grep -o 'class="topbar site-header"' out/index.html | wc -l)" -eq 1
+          test "$(grep -o 'class="topbar site-header"' out/dashboard/index.html | wc -l)" -eq 1
           grep -q 'href="/koottraders-website/dashboard' out/index.html
           grep -q 'site-header' out/dashboard/index.html
           grep -q 'href="/koottraders-website/"' out/dashboard/index.html

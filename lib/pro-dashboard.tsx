@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { navGroups } from "./dashboard-navigation";
 
 export type DashboardPageProps = {
   title: string;
@@ -11,31 +12,6 @@ export type DashboardPageProps = {
   status?: string;
   children?: ReactNode;
 };
-
-export const navGroups = [
-  { title: "WORKSPACE", items: [
-    { label: "Overview", href: "/dashboard" },
-    { label: "Intelligence", href: "/dashboard/intelligence" },
-    { label: "Scanner", href: "/dashboard/scanner" },
-    { label: "Charts", href: "/dashboard/charts" },
-    { label: "Journal", href: "/dashboard/journal" },
-    { label: "Reports", href: "/dashboard/reports" },
-  ]},
-  { title: "MACRO & REGIME", items: [
-    { label: "Macro desk", href: "/dashboard/macro" },
-    { label: "Economic calendar", href: "/dashboard/calendar" },
-    { label: "News monitor", href: "/dashboard/news" },
-  ]},
-  { title: "POSITIONING & FLOW", items: [
-    { label: "Risk monitor", href: "/dashboard/risk" },
-    { label: "Positioning", href: "/dashboard/positioning" },
-    { label: "Strategy bots", href: "/dashboard/bots" },
-  ]},
-  { title: "SYSTEM", items: [
-    { label: "System status", href: "/dashboard/system" },
-    { label: "User access", href: "/dashboard/users" },
-  ]},
-];
 
 export function Metric({ label, value, change, tone = "neutral" }: { label: string; value: string; change: string; tone?: "positive" | "negative" | "neutral" }) {
   return <article className="dash-metric"><small>{label}</small><strong>{value}</strong><span className={`dash-change ${tone}`}>{change}</span></article>;

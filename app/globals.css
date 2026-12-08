@@ -96,3 +96,6 @@ body.light .dash-gridline{stroke:var(--line)}
   .dash-nav-group{gap:3px}
   .dash-module-nav a{font-size:9px}
 }
+
+/* Mobile keeps a single navigation menu; desktop retains the grouped left rail. */
+@media(max-width:820px){.dash-sidebar{display:none!important}.dash-layout{grid-template-columns:minmax(0,1fr)}}
