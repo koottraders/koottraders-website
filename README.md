@@ -29,6 +29,20 @@ The /workspace section is read-only and clearly identifies the value as a dated 
 
 Official source: https://ec.europa.eu/eurostat/web/main/data/database
 
+## Live FRED macro indicators via KOOTTRADERS Worker
+
+The workspace uses the deployed KOOTTRADERS Cloudflare Worker as the only FRED API gateway:
+
+- Worker base URL: https://koottraders.koottraders.workers.dev
+- Macro endpoint: https://koottraders.koottraders.workers.dev/api/macro
+- Health endpoint: https://koottraders.koottraders.workers.dev/api/health
+
+Verified on 2026-12-08: the health endpoint returned `ok: true` and `fred_key_configured: true`; the macro endpoint returned `source: FRED`, `status: connected`, and four connected summary metrics. The Worker source returns `Cache-Control: no-store` on this route and returns HTTP 200 when at least one approved summary metric is connected, otherwise HTTP 502. The browser sends requests only to the Worker endpoint, with `cache: "no-store"`; the FRED API key remains a Worker secret and is never included in this repository or browser code.
+
+The website parser allowlists only these eight series: DFF, CPIAUCSL (displayed as year-over-year CPI inflation derived by the Worker), UNRATE, DGS10, DGS2, DFII10, T5YIE, and T10YIE. It ignores every other field in the Worker response, including SP500. Each tile links to its official FRED series page. Observations with invalid dates/values, missing fields, or series-specific stale dates are omitted. The whole response is treated as unavailable if the Worker retrieval timestamp is missing, future-dated, or more than 15 minutes old; failed requests clear the panel rather than retaining prior values. CPI has a 60-day observation age allowance; daily Treasury/rate series have a 10-day allowance.
+
+The live panel is separate from the ECB and Eurostat build-time snapshots, which remain unchanged. The website does not call FRED directly, does not store FRED observations in static JSON, and does not request or display SP500.
+
 ## Market-data licensing boundary
 
 The S&P 500 series (FRED series `SP500`) is marked **Copyrighted: Pre-Approval Required**. FRED identifies S&P Dow Jones Indices LLC as the source and states that third-party copyrighted series may not be used beyond personal use without permission from the rights holder. Public access to a FRED page or CSV download does not grant redistribution rights. This repository therefore does not fetch, store, or display SP500 data. No replacement market series is included without verified public redistribution terms.
