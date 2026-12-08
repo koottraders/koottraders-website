@@ -40,6 +40,11 @@ jobs:
           test -s out/dashboard/macro/index.html
           test -s out/dashboard/charts/index.html
           grep -q 'Open Pro Dashboard' out/index.html
+          grep -q 'RESEARCH PREVIEW' out/index.html
+          grep -q 'mobile-module-links' out/index.html
+          grep -q 'mobile-module-links' out/dashboard/index.html
+          test "$(grep -o 'class="topbar site-header"' out/index.html | wc -l)" -eq 1
+          test "$(grep -o 'class="topbar site-header"' out/dashboard/index.html | wc -l)" -eq 1
           grep -q 'href="/koottraders-website/dashboard' out/index.html
           grep -q 'site-header' out/dashboard/index.html
           grep -q 'href="/koottraders-website/"' out/dashboard/index.html
@@ -48,6 +53,19 @@ jobs:
           test -s out/data/eurostat-hicp-ea20.json
           for route in intelligence scanner journal reports calendar news risk positioning bots system users; do test -s "out/dashboard/$route/index.html"; done
           grep -R -E '(/_next/static/|static/chunks/)' out/dashboard --include='*.html' >/dev/null
+      - name: Browser visual smoke checks (desktop, tablet, mobile)
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          mkdir -p visual-artifacts
+          node tests/visual-smoke.mjs
+      - name: Upload responsive screenshots
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-shell-responsive-screenshots
+          path: visual-artifacts/*.png
+          if-no-files-found: ignore
       - name: Setup Pages metadata
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
