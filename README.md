@@ -4,6 +4,27 @@ Responsive institutional-style KOOTTRADERS website built with Next.js 15, TypeSc
 
 ## Local development
 
+The professional dashboard is available at `/dashboard` with 13 additional research routes listed below. Run `npm run dev` and open `http://localhost:3000/dashboard` to inspect the responsive institutional interface.
+
+### Professional dashboard routes
+
+- `/dashboard` — overview
+- `/dashboard/intelligence` — intelligence
+- `/dashboard/scanner` — scanner
+- `/dashboard/charts` — charts
+- `/dashboard/journal` — journal
+- `/dashboard/reports` — reports
+- `/dashboard/macro` — macro
+- `/dashboard/calendar` — calendar
+- `/dashboard/news` — news
+- `/dashboard/risk` — risk
+- `/dashboard/positioning` — positioning
+- `/dashboard/bots` — bots
+- `/dashboard/system` — system status
+- `/dashboard/users` — user administration
+
+All dashboard metrics and charts are illustrative previews, not live, verified, or provider-connected data. Authentication, broker connections, trading and execution, AI, bot controls, CRM, and private administration are disabled.
+
 - Node.js 22+
 - npm install
 - npm run dev
